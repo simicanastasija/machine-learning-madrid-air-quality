@@ -16,6 +16,7 @@ Podaci su podeljeni po vremenu: prvih 80% merenja ide u trening, poslednjih 20% 
 - zasto: PM2.5 je jedan od najstetnijih zagadjivaca, a njegovo merenje nije uvek dostupno, pa model radi kao "virtuelni senzor"
 - zasto po vremenu: model se uci na proslosti a koristi za buducnost, a merenja iste stanice u razmaku od 15 minuta su skoro ista (korelacija 0.96), pa bi nasumicna podela dala prejak rezultat
 - test se odvaja pre svake analize, a medijane, parametri skaliranja i spisak stanica racunaju se samo na treningu (da ne bi doslo do curenja podataka)
+- validacija: za izbor modela trening se deli po vremenu sa `TimeSeriesSplit` (5 podela, razmak od 60 redova, oko 1 sat), a test se koristi samo jednom, na kraju
 
 ## Priprema podataka
 
