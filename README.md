@@ -12,7 +12,7 @@ Podaci su podeljeni po vremenu: prvih 80% merenja ide u trening, poslednjih 20% 
 
 - podaci: Madrid Air Quality Dataset sa Kaggle-a (zhenruiweng), 30627 merenja sa 15 stanica, od 25.11. do 17.12.2024, otprilike na svakih 15 minuta
 - jedan red: jedno merenje jedne stanice u jednom trenutku
-- ulazi: PM10, NO2, CO, SO2, O3, temperatura, vlaznost, stanica i vreme (sat u danu, vikend)
+- ulazi: PM10, NO2, SO2, O3, temperatura, vlaznost, stanica i vreme (sat u danu, vikend); CO je izbacen posle provere (vidi Izbor atributa)
 - zasto: PM2.5 je jedan od najstetnijih zagadjivaca, a njegovo merenje nije uvek dostupno, pa model radi kao "virtuelni senzor"
 - zasto po vremenu: model se uci na proslosti a koristi za buducnost, a merenja iste stanice u razmaku od 15 minuta su skoro ista (korelacija 0.96), pa bi nasumicna podela dala prejak rezultat
 - test se odvaja pre svake analize, a medijane, parametri skaliranja i spisak stanica racunaju se samo na treningu (da ne bi doslo do curenja podataka)
@@ -48,4 +48,7 @@ Podaci su podeljeni po vremenu: prvih 80% merenja ide u trening, poslednjih 20% 
 - `vikend` - iz `timestamp` (drugaciji saobracaj vikendom, ali u treningu su samo 2 vikenda)
 - ne prave se PM2.5 iz proslog merenja ni odnos PM2.5/PM10 (koriste cilj, to bi bilo curenje)
 
-Svi koraci koji uce nesto iz podataka su u jednom `ColumnTransformer`-u koji se fit-uje samo na treningu. Posle pripreme ima 25 ulaznih kolona.
+### Izbor atributa
+- `object_co` - ne ulazi u model: skoro nema vezu sa PM2.5 (Spearman -0.01), a na validaciji po vremenu su i linearna regresija i Gradient Boosting bez njega malo bolji (1.871 -> 1.856 i 2.165 -> 2.151)
+
+Svi koraci koji uce nesto iz podataka su u jednom `ColumnTransformer`-u koji se fit-uje samo na treningu. Posle pripreme ima 24 ulazne kolone.
